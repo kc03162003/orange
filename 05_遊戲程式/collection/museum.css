@@ -1,0 +1,57 @@
+#museum{min-height:42px;font-size:15px;color:#23584e;border:1px solid #a8beb2;background:#ffffffa6;padding:8px 14px;border-radius:30px}
+#museum:hover{background:white}
+body:has(#cabinet[open]){overflow:hidden}
+#cabinet{position:fixed;inset:0;margin:auto;border:0;border-radius:27px;padding:0;color:#173f46;background:#fffaf0;max-width:none;width:min(1120px,97vw);max-height:min(94vh,94dvh);box-shadow:0 30px 100px #0006;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.5;overflow:auto;overscroll-behavior:contain;scrollbar-color:#998f79 transparent;scrollbar-width:thin}
+#cabinet::backdrop{background:#092529c9;backdrop-filter:blur(8px)}
+#cabinet .cab-sheet{position:relative;padding:32px}
+#cabinet button,#cabinet select,#cabinet input{font-family:inherit;min-height:36px;cursor:pointer}
+#cabinet button,#cabinet select{border:0;border-radius:8px;font-weight:700;font-size:12px;line-height:1.35}
+#cabinet :focus-visible,#museum:focus-visible{outline:3px solid #bc7726;outline-offset:3px}
+#cabinet button:hover{filter:brightness(.96)}
+#cabinet svg{width:16px;height:16px;display:block;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
+#cabinet .cab-close{position:absolute;right:16px;top:16px;width:40px;height:40px;padding:0;display:grid;place-items:center;border:1px solid #dfd1b6;border-radius:50%;background:#fff;color:#5d716e}
+#cabinet .cab-close svg{width:23px;height:23px}
+.cab-heading{text-align:center;margin:0 0 22px}
+.cab-kicker{display:flex;align-items:center;justify-content:center;color:#a86c06;letter-spacing:.13em;font-size:11px;font-weight:850;gap:7px}
+#cabTitle{margin:7px auto 4px;padding:0 24px;line-height:1.4;font:500 clamp(25px,4vw,36px)/1.4 "Noto Serif TC","PMingLiU",serif;overflow-wrap:anywhere}
+#cabIntro{margin:0;font-size:13px;color:#556e69}
+#cabLogin{max-width:390px;margin:30px auto 10px}
+#cabLogin>div{display:flex;gap:8px;margin-top:7px}
+#cabName{border-radius:9px;min-width:0;flex:1;border:1px solid #d4c6ab;background:#fff;color:#173f46;padding:9px 12px;font-size:16px}
+#cabinet #cabView{background:#1d7376;color:#fff;padding:10px 15px;font-size:15px}
+.cab-tools{position:sticky;top:-1px;z-index:4;display:flex;align-items:center;gap:10px;margin:0 -10px 18px;padding:11px 10px;background:#fffaf0f7;backdrop-filter:blur(8px);flex-wrap:wrap}
+#cabSubjects{display:flex;padding:4px;border-radius:11px;background:#e9e0cd}
+#cabSubjects button{background:transparent;color:#536864;padding:0 13px;min-width:46px}
+#cabSubjects button[aria-pressed="true"]{color:#166e71;background:white;box-shadow:0 2px 8px #53462b1c}
+#cabinet #cabRare{padding:0 10px;border:1px solid #ddcfb1;color:#425954;background:#fff}
+.cab-actions{display:flex;gap:6px;margin-left:auto}
+#cabinet .cab-actions button{display:flex;align-items:center;gap:5px;padding:0 11px;color:white;background:#1d7376}
+#cabinet .cab-actions button:disabled{opacity:.5;cursor:not-allowed}
+#cabSummary{margin:0 0 14px;color:#566d68;font-size:13px}
+#cabSummary b{color:#167276}
+#cabStatus{margin:0 0 14px;padding:11px;border:1px solid #e0d6bc;color:#645630;background:#fffdf7;font-size:14px;border-radius:11px}
+#cabGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.cab-card,.cab-lock{padding:11px;min-width:0;min-height:260px;border:1px solid #e2d4b7;border-radius:17px;background:#fff;display:flex;flex-direction:column;overflow-wrap:anywhere}
+.cab-image{height:145px;display:grid;place-items:center;position:relative;overflow:hidden;border-radius:12px;background:#f2eadb}
+#cabinet .cab-image .figure,#cabinet .cab-image img{width:100%;height:145px;display:block;object-fit:contain;stroke:none;fill:initial;stroke-width:initial;stroke-linecap:initial;stroke-linejoin:initial}
+.cab-image span{position:absolute;right:7px;bottom:7px;padding:3px 8px;border-radius:999px;color:white;background:#576d68;font-size:10px;font-weight:700}
+.cab-card.rare .cab-image span{background:#286b94}
+.cab-card.epic .cab-image span{background:#8057af}
+.cab-card.legendary .cab-image span{background:#996207}
+.cab-image em{position:absolute;top:8px;left:8px;padding:4px 8px;border-radius:7px;background:#fdf8ec;color:#785094;border:1px solid #e2cdec;font-size:11px;font-weight:750;font-style:normal}
+#cabinet .cab-card>small{display:block;margin-top:9px;color:#936412;font-size:11px;font-weight:800;letter-spacing:.02em}
+.cab-card h3{margin:1px 0;font-size:18px;font-weight:600}
+.cab-card>p{flex:1;min-height:34px;margin:5px 0 8px;color:#576d68;font-size:12px;line-height:1.5}
+.cab-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;padding-top:8px;border-top:1px solid #eee4d2;color:#637c76;font-size:10px}
+.cab-meta b{color:#187376}
+.cab-lock{align-items:center;justify-content:center;text-align:center;color:#868a80;background:repeating-linear-gradient(135deg,#faf6ed 0 12px,#f4eee1 12px 24px)}
+.cab-lock>span{width:54px;height:54px;display:grid;place-items:center;border-radius:50%;background:#e8e0d1}
+#cabinet .cab-lock svg{height:24px;width:24px}
+.cab-lock h3{margin:10px 0 2px;font-size:15px;font-weight:500}
+.cab-lock p{margin:0;font-size:11px}
+.cab-note{color:#687872;font-size:12px;text-align:center;margin:21px 0 0}
+@media(max-width:900px){#cabGrid{grid-template-columns:repeat(3,minmax(0,1fr))}#cabinet .cab-sheet{padding:26px 18px}#cabinet .cab-actions button,#cabinet #cabSubjects button,#cabinet #cabRare{min-height:42px}}
+@media(max-width:640px){#cabGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#cabinet .cab-sheet{padding:28px 12px 16px}#cabinet .cab-close{top:10px;right:10px}#cabinet{border-radius:20px}.cab-heading{margin-bottom:7px}.cab-tools{margin-bottom:8px;gap:6px}.cab-actions{margin-left:auto;gap:5px}#cabinet .cab-actions button{padding:0 8px}#cabSubjects{width:100%}#cabSubjects button{flex:1}.cab-card,.cab-lock{padding:8px;min-height:224px}.cab-image,#cabinet .cab-image .figure,#cabinet .cab-image img{height:121px}.cab-card h3{font-size:17px}.cab-image em{font-size:10px;left:3px;top:4px;padding:2px 5px}.cab-meta{font-size:10px}#cabinet #cabRare{padding-inline:5px}.cab-kicker{font-size:10px}#cabTitle{margin-top:14px}}
+@media(max-height:500px){.cab-tools{position:static}}
+@media(max-width:340px){#cabGrid{grid-template-columns:1fr}}
+@media print{#cabinet{display:none}}
