@@ -232,7 +232,7 @@ function renderHidden(){
  lesson.hiddenCards.forEach((c,i)=>{
    const checked=state.hiddenResults&&Object.prototype.hasOwnProperty.call(state.hiddenResults,c.id)
    const correct=checked&&state.hiddenResults[c.id]===true
-   const row=text(grid,'div',`hidden-card${checked?(correct?' correct':' wrong'):''}`)
+   const row=text(grid,'div','',`hidden-card${checked?(correct?' correct':' wrong'):''}`)
    const main=text(row,'div','','hidden-card-main');text(main,'p',c.statement)
    const select=document.createElement('select');select.setAttribute('aria-label',c.statement);[['','選分類'],['課文明示','直接明示'],['合理推論','文字推論'],['證據不足','證據不足']].forEach(([v,l])=>{const o=document.createElement('option');o.value=v;o.textContent=l;select.append(o)});if(state.hiddenAnswers[c.id])select.value=state.hiddenAnswers[c.id];select.disabled=state.hiddenDone;select.onchange=()=>{state.hiddenAnswers[c.id]=select.value;state.hiddenResults=null;save();draw()};row.append(select)
    if(checked)text(row,'div',correct?'✓ 判讀正確':`✗ 判讀錯誤：${c.why}`,`hidden-result ${correct?'correct':'wrong'}`)
