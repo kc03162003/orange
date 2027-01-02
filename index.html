@@ -45,7 +45,7 @@
     .mindmap-global-list .mindmap-global-list{margin-left:13px;border:0}
     .mindmap-image-shell{width:100%;overflow:auto;border-radius:16px;background:#edf5fb;border:1px solid #d8e3ec}
     .mindmap-artboard{position:relative;width:100%;min-width:720px;aspect-ratio:1672/941;overflow:hidden;background:linear-gradient(135deg,#eaf3fb,#f8fbff)}
-    .mindmap-art-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+    .mindmap-art-svg,.mindmap-art-full{position:absolute;inset:0;width:100%;height:100%;display:block}.mindmap-art-full{object-fit:fill}
     .mindmap-image-lock{position:absolute;display:grid;place-items:center;border:2px dashed color-mix(in srgb,var(--branch-color) 50%,#9eacb4);border-radius:18px;background:#e7eef1e8;color:#63767d;font-weight:900;letter-spacing:.08em;box-shadow:inset 0 0 0 1px #fff8,0 4px 12px #385b5b12;backdrop-filter:blur(5px);pointer-events:none}
     .mindmap-image-hotspot{position:absolute;padding:0;border:0;background:transparent;cursor:pointer;z-index:3}
     .mindmap-image-hotspot:hover,.mindmap-image-hotspot:focus-visible{outline:3px solid #f4bd61aa;outline-offset:-3px;border-radius:16px;background:#fff4  }
@@ -69,11 +69,11 @@
   #miniView .path-cell:after{display:none;}
   #miniView .mini-side{display:flex;flex-direction:column;min-height:100%;}
   #miniView .orange-spot{inset:0;background:transparent;border:0;z-index:3;animation:none;transform:translateY(-38%);}
-  #miniView .orange-spot:before{content:"🍊";position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(22px,4vw,42px);filter:drop-shadow(0 3px 3px #63351566);}
+  #miniView .orange-spot:before{content:none}.orange-spot img{width:78%;height:78%;object-fit:contain;filter:drop-shadow(0 3px 3px #63351566)}
   #miniView .orange-spot:after{content:"";position:absolute;inset:26%;border:3px solid #fff4b6;border-radius:50%;box-shadow:0 0 16px #e87828cc;animation:miniFruitPulse 1.25s ease-in-out infinite alternate;}
   #miniView .basket-display{position:relative;display:flex;justify-content:flex-end;align-items:flex-end;min-height:176px;margin-top:auto;padding:8px 12px 0;overflow:visible;transform:translate(0,0);}
   #miniView .basket-art{display:block;width:clamp(160px,20vw,220px);height:auto;object-fit:contain;filter:drop-shadow(0 5px 4px #63351555);z-index:1;}
-  #miniView .basket-oranges{position:absolute;right:34px;bottom:54px;z-index:2;color:#e87828;font-size:clamp(20px,3vw,34px);line-height:1;letter-spacing:-.28em;white-space:nowrap;filter:drop-shadow(0 2px 2px #63351555);}
+  #miniView .basket-oranges{position:absolute;right:34px;bottom:54px;z-index:2;display:flex;align-items:flex-end;gap:0;white-space:nowrap;filter:drop-shadow(0 2px 2px #63351555)}#miniView .basket-oranges img{width:clamp(24px,3vw,38px);height:auto;margin-left:-7px;object-fit:contain}
   @keyframes miniFruitPulse{to{transform:scale(1.12);opacity:.55;}}
 </style>
 <style>
@@ -119,7 +119,7 @@
     <div id="miniView" class="panel" hidden></div>
     <div id="certificate" class="panel" hidden></div>
     <div id="gachaView" class="panel gacha-wrap" hidden></div>
-    <div class="footer-actions"><button id="openMuseum" type="button">查看公仔收藏館</button></div>
+    <div class="footer-actions"></div>
   </section>
   <footer><span>第十二課〈橘子〉・離線閱讀遊戲</span><span>不傳送成績與學習資料</span></footer>
 </main>
